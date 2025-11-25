@@ -1,12 +1,12 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const Product = require('./models/product.model');
 const productRouter = require('./routes/product.route');
 const app = express();
 
 //middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(express.static('public'));
 
 // routes
 app.use("/api/products", productRouter);
